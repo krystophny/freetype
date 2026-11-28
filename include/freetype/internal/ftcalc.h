@@ -4,7 +4,7 @@
  *
  *   Arithmetic computations (specification).
  *
- * Copyright (C) 1996-2024 by
+ * Copyright (C) 1996-2026 by
  * David Turner, Robert Wilhelm, and Werner Lemberg.
  *
  * This file is part of the FreeType project, and may only be used,
@@ -77,6 +77,10 @@ FT_BEGIN_HEADER
 #endif /* FT_INT64 */
 
 
+#define ULABS( a )  ( (a) >= 0 ? (FT_ULong)(a) : 0UL - (FT_ULong)(a) )
+#define  UABS( a )  ( (a) >= 0 ?  (FT_UInt)(a) : 0U  -  (FT_UInt)(a) )
+
+
   /**************************************************************************
    *
    * FT_MulDiv() and FT_MulFix() are declared in freetype.h.
@@ -98,6 +102,7 @@ FT_BEGIN_HEADER
 
     return (FT_Long)( ab >> 16 );
   }
+
 
 #define FT_MulFix( a, b )  FT_MulFix_64( a, b )
 
@@ -182,7 +187,7 @@ FT_BEGIN_HEADER
       : "a"(a), "d"(b)
       : "%ecx", "cc" );
 
-#elif defined( _MSC_VER)
+#elif defined( _MSC_VER )
 
     __asm
     {
